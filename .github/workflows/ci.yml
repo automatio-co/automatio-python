@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         python: ["3.10", "3.13"]
-        package: [automatio, haystack, llama-index]
+        package: [automatio, haystack, llama-index, strands, pydantic-ai, crewai]
         # Haystack and LlamaIndex need Python 3.11.
         exclude: [{ python: "3.10", package: haystack }, { python: "3.10", package: llama-index }]
     steps:

@@ -3,7 +3,7 @@ name: Publish
 on:
   workflow_dispatch:
     inputs:
-      package: { type: choice, required: true, options: [automatio, haystack, llama-index] }
+      package: { type: choice, required: true, options: [automatio, haystack, llama-index, strands, pydantic-ai, crewai] }
 permissions: { contents: read }
 jobs:
   publish:

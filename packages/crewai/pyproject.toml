@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crewai-automatio"
+version = "0.1.0"
+description = "Automatio tools for CrewAI: give a task to an agent, search the web, read a page, take a screenshot"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<3.15"
+authors = [{ name = "Automatio", email = "support@automatio.ai" }]
+keywords = ["crewai", "automatio", "ai agent", "web search", "tools"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+dependencies = ["crewai>=1.0,<2", "automatio>=0.1,<1"]
+
+[project.urls]
+Homepage = "https://automatio.ai"
+Documentation = "https://github.com/automatio-co/automatio-python/tree/main/packages/crewai#readme"
+Source = "https://github.com/automatio-co/automatio-python"
+Issues = "https://github.com/automatio-co/automatio-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crewai_automatio"]
