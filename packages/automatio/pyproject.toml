@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "automatio"
+version = "0.1.0"
+description = "Client for the Automatio API: give an AI agent a task, search the web, read a page, take a screenshot"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Automatio", email = "support@automatio.ai" }]
+keywords = ["automatio", "ai agent", "agent tools", "web search", "screenshot"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+dependencies = ["httpx>=0.27,<1"]
+
+[project.urls]
+Homepage = "https://automatio.ai"
+Documentation = "https://github.com/automatio-co/automatio-python/tree/main/packages/automatio#readme"
+Source = "https://github.com/automatio-co/automatio-python"
+Issues = "https://github.com/automatio-co/automatio-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/automatio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

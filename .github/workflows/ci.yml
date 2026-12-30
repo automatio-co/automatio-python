@@ -1,0 +1,45 @@
+name: CI
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+        package: [automatio, haystack, llama-index]
+        # Haystack and LlamaIndex need Python 3.11.
+        exclude: [{ python: "3.10", package: haystack }, { python: "3.10", package: llama-index }]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "${{ matrix.python }}" }
+      - run: uv venv && uv pip install pytest ruff mypy build -e packages/automatio -e packages/${{ matrix.package }}
+      - run: uv run --no-project ruff check . && uv run --no-project ruff format --check .
+      - run: uv run --no-project pytest -q packages/${{ matrix.package }}
+      - if: matrix.package == 'automatio'
+        run: uv run --no-project mypy --strict packages/automatio/src
+      - run: uv build packages/${{ matrix.package }} && unzip -l packages/${{ matrix.package }}/dist/*.whl
+  frameworks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: pydantic_ai, install: pydantic-ai-slim }
+          - { name: google_adk, install: google-adk }
+          - { name: openai_agents, install: openai-agents }
+          - { name: strands, install: strands-agents }
+          - { name: smolagents, install: smolagents }
+          - { name: camel, install: camel-ai }
+          - { name: ag2, install: ag2 }
+          - { name: agno, install: agno }
+          - { name: agent_framework, install: agent-framework-core }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12" }
+      - run: uv venv && uv pip install -e packages/automatio ${{ matrix.install }}
+      - run: uv pip list 2>/dev/null | grep -i "^${{ matrix.install }} "
+      - run: uv run --no-project python frameworks/check.py ${{ matrix.name }}

@@ -1,0 +1,8 @@
+line-length = 120
+target-version = "py310"
+[lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+# Optional[...] stays in the tools module: some frameworks read the annotations at run time.
+[lint.per-file-ignores]
+"packages/automatio/src/automatio/tools.py" = ["UP045", "UP035"]
+"**/tests/*" = ["E501"]

@@ -1,0 +1,20 @@
+# Publishes one package to PyPI: run it by hand and pick the package. PyPI trusts this workflow, so there is no token.
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      package: { type: choice, required: true, options: [automatio, haystack, llama-index] }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.13" }
+      - run: uv venv && uv pip install pytest -e packages/automatio -e packages/${{ inputs.package }}
+      - run: uv run --no-project pytest -q packages/${{ inputs.package }}
+      - run: uv build --out-dir dist packages/${{ inputs.package }}
+      - run: uv publish --trusted-publishing always dist/*

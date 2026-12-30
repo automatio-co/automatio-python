@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "automatio-haystack"
+version = "0.1.0"
+description = "Automatio components for Haystack: give a task to an agent, search the web, read pages"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Automatio", email = "support@automatio.ai" }]
+keywords = ["haystack", "automatio", "ai agent", "web search"]
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed"]
+dependencies = ["haystack-ai>=2.20", "automatio>=0.1,<1"]
+
+[project.urls]
+Homepage = "https://automatio.ai"
+Documentation = "https://github.com/automatio-co/automatio-python/tree/main/packages/haystack#readme"
+Source = "https://github.com/automatio-co/automatio-python"
+Issues = "https://github.com/automatio-co/automatio-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/haystack_integrations"]
