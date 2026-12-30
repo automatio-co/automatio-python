@@ -32,7 +32,7 @@ jobs:
           - { name: openai_agents, install: openai-agents }
           - { name: strands, install: strands-agents }
           - { name: smolagents, install: smolagents }
-          - { name: camel, install: camel-ai }
+          - { name: camel, install: camel-ai, also: "mcp<2" }  # camel-ai 0.2.90 does not start with mcp 2
           - { name: ag2, install: ag2 }
           - { name: agno, install: agno }
           - { name: agent_framework, install: agent-framework-core }
@@ -40,6 +40,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with: { python-version: "3.12" }
-      - run: uv venv && uv pip install -e packages/automatio ${{ matrix.install }}
+      - run: uv venv && uv pip install -e packages/automatio ${{ matrix.install }} ${{ matrix.also && format('"{0}"', matrix.also) }}
       - run: uv pip list 2>/dev/null | grep -i "^${{ matrix.install }} "
       - run: uv run --no-project python frameworks/check.py ${{ matrix.name }}

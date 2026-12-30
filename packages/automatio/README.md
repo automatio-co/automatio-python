@@ -52,7 +52,7 @@ tools = agent_tools()  # reads AUTOMATIO_API_KEY
 | [Strands Agents](https://strandsagents.com) | `Agent(tools=[strands.tool(tool) for tool in tools])` |
 | [smolagents](https://huggingface.co/docs/smolagents) | `CodeAgent(model=model, tools=[smolagents.tool(tool) for tool in tools])` |
 | [CAMEL](https://docs.camel-ai.org) | `ChatAgent(tools=[FunctionTool(tool) for tool in tools])` |
-| [AG2](https://ag2.ai) | `ConversableAgent("researcher", functions=tools)` |
+| [AG2](https://ag2.ai) | `Agent("researcher", config=config, tools=tools)` |
 | [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) | `Agent(client=client, tools=tools)` |
 
 Own packages: [`langchain-automatio`](https://github.com/automatio-co/langchain-automatio), [`automatio-haystack`](https://github.com/automatio-co/automatio-python/tree/main/packages/haystack), [`llama-index-tools-automatio`](https://github.com/automatio-co/automatio-python/tree/main/packages/llama-index).

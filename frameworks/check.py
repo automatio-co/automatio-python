@@ -118,12 +118,13 @@ async def camel():
 
 
 async def ag2():
-    from autogen import ConversableAgent
+    from ag2 import Agent
+    from ag2.events import ToolCallEvent
+    from ag2.testing import TestConfig, TrackingConfig
 
-    agent = ConversableAgent("researcher", llm_config=False, functions=tools)
-    assert sorted(agent.function_map) == sorted(NAMES)
-    _ok, result = agent.execute_function({"name": "automatio_search", "arguments": '{"query": "x"}'})
-    return result
+    config = TrackingConfig(TestConfig(ToolCallEvent(name="automatio_search", arguments='{"query": "x"}'), "done"))
+    assert (await Agent("researcher", config=config, tools=tools).ask("go")).body == "done"
+    return config.calls[1].messages
 
 
 async def agno():
@@ -141,7 +142,7 @@ async def agent_framework():
 
     ready = [tool(function) for function in tools]
     assert [item.name for item in ready] == NAMES
-    return await ready[1].invoke(arguments={"query": "x"})
+    return [content.to_dict() for content in await ready[1].invoke(arguments={"query": "x"})]
 
 
 name = sys.argv[1]
